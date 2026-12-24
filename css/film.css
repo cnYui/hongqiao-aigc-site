@@ -1,0 +1,65 @@
+/* 首页满屏短片首图（demo）：叠在 site.css 之后，按选择器覆盖，不用重新编译 Tailwind */
+body[data-page=home]{--hdr:76px}
+body[data-page=home] header{position:fixed;left:0;right:0;top:0;z-index:40;transition:background-color .3s,border-color .3s}
+body[data-page=home] header:not(.is-solid){background:linear-gradient(rgba(14,10,8,.62),rgba(14,10,8,0)) border-box;border-color:transparent;border-bottom-width:0}
+body[data-page=home] header:not(.is-solid) :is(.font-title,.font-label,.top-nav-btn:not([aria-current])){color:#fff}
+body[data-page=home] header:not(.is-solid) .text-palace-gold{color:#e8d2a0}
+body[data-page=home] header:not(.is-solid) [data-register]{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.7);color:#fff}
+body[data-page=home] header:not(.is-solid) [role=group]{background:transparent;border-color:rgba(255,255,255,.45)}
+body[data-page=home] header:not(.is-solid) [data-lang]{background:transparent;color:rgba(255,255,255,.7)}
+body[data-page=home] header:not(.is-solid) [data-lang][aria-pressed=true]{background:rgba(255,255,255,.92);color:#231f1d}
+
+.hero-film{position:relative;overflow:hidden;background:#14100d;height:max(520px,min(56.25vw,100svh))}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%}
+.hero-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(rgba(12,9,7,.5) 0,rgba(12,9,7,0) 16%),
+             linear-gradient(0deg,rgba(12,9,7,0) 0,rgba(12,9,7,.5) 150px,rgba(12,9,7,.74) 250px,rgba(12,9,7,.5) 380px,rgba(12,9,7,.2) 480px,rgba(12,9,7,0) 600px)}
+/* 标题沉在首屏底部（弧线在画面 48% 处，字压在下半部的画面上） */
+.hero-film .hero-copy{position:absolute;left:0;right:0;bottom:0;top:auto;margin:0;padding:0 20px clamp(96px,17vh,150px);z-index:2;color:#fff;gap:10px}
+.hero-film .hero-copy:before{display:none}
+.hero-film .hero-copy h1{color:#fff;font-size:clamp(36px,4.4vw,68px);line-height:1.15;letter-spacing:.08em;text-shadow:0 2px 28px rgba(0,0,0,.55)}
+html[lang="en"] .hero-film .hero-copy{padding-bottom:clamp(76px,13vh,120px)}
+html[lang="en"] .hero-film .hero-copy h1{font-size:clamp(26px,3.1vw,46px);line-height:1.2;letter-spacing:.03em}
+.hero-film .hero-copy p{color:rgba(255,255,255,.92);max-width:52rem;font-size:clamp(13px,1.05vw,16px);line-height:1.9;letter-spacing:.14em;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+.hero-film .hero-copy .text-palace-gold{color:#e8d2a0}
+/* 视频底部慢慢化进页面底色（#f7f4ee） */
+.hero-film:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(130px,22vh,200px);z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(247,244,238,0) 0,rgba(247,244,238,.04) 22%,rgba(247,244,238,.16) 42%,rgba(247,244,238,.42) 62%,rgba(247,244,238,.76) 80%,rgba(247,244,238,.94) 92%,#f7f4ee 100%)}
+@media (max-width:767px){
+  .hero-film{height:max(480px,78svh)}
+  .hero-film .hero-copy{padding-bottom:128px}
+  .hero-film:after{height:110px}
+  .hero-film .hero-copy p{display:none}
+  .hero-film .hero-copy h1{font-size:clamp(20px,5.5vw,32px);letter-spacing:.02em}
+  html[lang="en"] .hero-film .hero-copy{padding-bottom:104px}
+  html[lang="en"] .hero-film .hero-copy h1{font-size:clamp(20px,5.2vw,28px);letter-spacing:.02em}
+  body[data-page=home] header:not(.is-solid) nav{border-top-color:transparent}
+}
+/* 首图短片是静音的环境画面：系统开了「减少动态效果」也照常播放，手机上才不会只剩一张静止图 */
+
+/* 页尾：山羊图从页面底色里慢慢显出来，去掉上沿的线 */
+.closing{border-top:0}
+.closing-img{-webkit-mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.06) 12%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.52) 46%,rgba(0,0,0,.82) 66%,#000 84%);mask:linear-gradient(180deg,transparent 0,rgba(0,0,0,.06) 12%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.52) 46%,rgba(0,0,0,.82) 66%,#000 84%)}
+
+/* 自动播放被系统拦住时，才出现的播放按钮（手机低电量模式等） */
+.hero-play{position:absolute;left:50%;top:40%;z-index:3;width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(14,10,8,.38);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;cursor:pointer}
+.hero-play svg{width:26px;height:26px;margin-left:3px;fill:#fff}
+
+/* 首页轮播：一张张慢慢淡入淡出，图下方是中英文名；图是静音的环境画面，系统开了「减少动态效果」只去掉缓慢的推近，仍然换图 */
+.hero-slides{position:absolute;inset:0;background:#14100d}
+.hero-slide{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.5s ease;will-change:opacity,transform}
+.hero-slide.is-on{opacity:1}
+.hero-slide.zoom{transform:scale(1.07);transition:opacity 1.5s ease,transform 9s linear}
+.hero-cap{position:absolute;left:0;right:0;bottom:max(46%,330px);z-index:2;margin:0;padding:0 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;color:#fff;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .7s ease,transform .7s ease}
+.hero-cap.is-on{opacity:1;transform:none}
+.hero-cap:before{content:"";position:absolute;left:50%;top:50%;width:min(92vw,720px);height:210%;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(closest-side,rgba(12,9,7,.42),rgba(12,9,7,0))}
+.hero-cap b{font:700 clamp(24px,2.6vw,42px)/1.25 "Noto Serif SC","Noto Serif Rest",serif;letter-spacing:.14em;text-indent:.14em;text-shadow:0 2px 22px rgba(0,0,0,.6)}
+.hero-cap i{font:400 clamp(12px,1.1vw,17px)/1.4 Alata,"Noto Sans SC",sans-serif;font-style:normal;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:rgba(255,255,255,.88);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+.hero-cap em{font:400 11px/1.4 "Noto Sans SC",sans-serif;font-style:normal;letter-spacing:.12em;color:#e8d2a0;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.hero-cap em:empty{display:none}
+@media (max-width:767px){
+  .hero-cap{bottom:max(40%,262px)}
+  .hero-cap b{letter-spacing:.1em;text-indent:.1em}
+  .hero-cap i{letter-spacing:.12em;text-indent:.12em}
+}
+@media (prefers-reduced-motion:reduce){.hero-slide.zoom{transform:none}}

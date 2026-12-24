@@ -1,0 +1,20 @@
+/* 参赛 / 获奖作品页的简笔画背景，由 js/scenery.js 一笔一笔画出来。改深浅、粗细只动这里。 */
+main{isolation:isolate}
+.scenery{position:absolute;top:0;bottom:0;margin:0!important;z-index:-1;pointer-events:none;overflow:hidden}
+.scenery canvas{position:absolute;left:0;display:block}
+/* 画笔：颜色和粗细（像素） */
+.scenery{
+  --pen-a:#ad9363;--pen-a-w:1.15;      /* 主线 */
+  --pen-b:#cbb893;--pen-b-w:.9;        /* 细节、远景 */
+  --pen-r:#c4665b;--pen-r-w:1.1;       /* 一点朱红 */
+}
+/* 页尾留出一整幅的高度 */
+.has-scenery{padding-bottom:clamp(190px,17vw,270px)!important}
+/* 景物画在上下两排卡片之间，这里留出它的高度 */
+.has-scenery .riddle-grid{row-gap:124px!important}
+.has-scenery .riddle-wide+.riddle-wide{margin-top:124px}
+.has-scenery section+section{margin-top:76px}                     /* 换组的地方也放得下一幕 */
+@media (max-width:767px){
+  .has-scenery{padding-bottom:160px!important}
+  .has-scenery section+section{margin-top:56px}
+}

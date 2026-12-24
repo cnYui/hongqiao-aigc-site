@@ -1,0 +1,24 @@
+/* 灯谜卡：有厚度的裱纸板 + 穿孔打结的红绳。
+   三张素材由 tools/build_riddle.py 渲染：paper 正面纸纹，slab 侧面 / 倒角 / 描金线 / 落影（九宫格），rope 绳结和孔。 */
+.riddle{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  margin:0 10px 13px 0;                                            /* 给向右、向下的厚度留位置 */
+  padding:32px 18px 18px;border:0 solid transparent;border-radius:9px;
+  background:#fcf9f1 url(../assets/card/paper.webp) 0 0/180px;
+  border-image:url(../assets/card/slab.webp) 50 118 138 50/25px 59px 69px 25px/8px 44px 54px 10px stretch;
+  transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+.riddle:before{content:"";position:absolute;left:50%;top:-34px;width:34px;height:54px;margin-left:-17px;z-index:2;pointer-events:none;
+  background:url(../assets/card/rope.webp) 0 0/100% 100% no-repeat}
+a.riddle:hover,.riddle:has(a:hover){transform:translate(-2px,-4px)}
+.riddle-wide{padding:40px 34px 34px}
+.riddle-wide+.riddle-wide{margin-top:100px}
+
+/* 卡片之间给绳圈留出高度 */
+.riddle-grid{row-gap:60px!important;padding-top:44px}
+[data-awards]{padding-top:52px}
+
+/* 赛道筛选 */
+.track-filter{display:flex;flex-wrap:wrap;gap:10px}
+.track-filter button[aria-pressed=true]{border-image-source:var(--s-fill);color:#fff!important}
+@media (prefers-reduced-motion:reduce){.riddle,.riddle:hover{transition:none;transform:none!important}}
+@media (max-width:480px){.track-filter{gap:6px}.track-filter button[data-filter]{padding-inline:5px!important}}

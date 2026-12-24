@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# 收图服务的数据：投稿图、邮箱、取件口令
+server/data/
+# 飞书同步进度，只在本机有意义
+tools/feishu_inbox_state.json
+node_modules/
+.DS_Store
+Thumbs.db

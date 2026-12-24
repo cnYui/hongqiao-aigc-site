@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>参赛作品 · 虹桥国际科技周黑客松</title>
+  <meta name="description" content="虹桥国际科技周黑客松 AIGC 赛事：围绕中餐、春节、回家三大母题，征集 AIGC 影像作品。">
+  <link rel="icon" href="assets/kv/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/haitang.css">
+  <link rel="stylesheet" href="css/card.css">
+  <link rel="stylesheet" href="css/flow.css">
+  <link rel="stylesheet" href="css/scenery.css">
+</head>
+<body data-page="entries" class="bg-palace-mist text-palace-ink antialiased">
+  <a href="#top" class="skip-link">跳到正文</a>
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-30 bg-palace-mist border-b border-palace-gold-line">
+      <div class="max-w-6xl mx-auto md:px-gutter-xl md:py-gutter-md flex flex-wrap md:flex-nowrap items-center justify-between md:gap-gutter-lg">
+        <a href="index.html" class="flex items-center gap-gutter-sm md:gap-gutter-md min-w-0 flex-1 pl-page-margin md:pl-0 py-gutter-sm md:py-0">
+          <span class="w-8 h-8 md:w-10 md:h-10 rounded-DEFAULT border border-palace-vermilion bg-palace-vermilion flex items-center justify-center shrink-0"><span class="font-display text-label-sm text-light-on-primary leading-none text-center">虹桥<span class="hidden md:block">智创</span></span></span>
+          <span class="flex flex-col min-w-0">
+            <span class="font-title text-label-lg md:text-title-lg text-palace-ink leading-tight truncate">虹桥国际科技周黑客松</span>
+            <span class="font-label text-label-sm text-palace-gold leading-tight truncate">AIGC 赛事官网<span class="hidden lg:inline"> · HONGQIAO HACKATHON</span></span>
+          </span>
+        </a>
+
+        <nav aria-label="主导航" class="order-3 md:order-2 w-full md:w-auto flex items-center justify-center gap-gutter-sm md:gap-gutter-md py-gutter-xs md:py-0 border-t md:border-t-0 border-palace-border">
+          <a href="index.html" class="top-nav-btn px-gutter-md md:px-gutter-lg py-gutter-sm rounded-DEFAULT text-palace-ink hover:text-palace-vermilion font-label text-label-sm md:text-label-lg transition-colors duration-state-change ease-state-change">首页</a>
+          <a href="entries.html" aria-current=page class="top-nav-btn px-gutter-md md:px-gutter-lg py-gutter-sm rounded-DEFAULT bg-palace-vermilion text-light-on-primary font-label text-label-sm md:text-label-lg transition-colors duration-state-change ease-state-change">参赛作品</a>
+          <a href="awards.html" class="top-nav-btn px-gutter-md md:px-gutter-lg py-gutter-sm rounded-DEFAULT text-palace-ink hover:text-palace-vermilion font-label text-label-sm md:text-label-lg transition-colors duration-state-change ease-state-change">获奖作品</a>
+        </nav>
+
+        <div class="order-2 md:order-3 flex items-center justify-end gap-gutter-sm md:gap-gutter-md shrink-0 pl-gutter-sm md:pl-0 pr-page-margin md:pr-0 md:flex-1">
+          <a data-register="" href="register.html" class="inline-flex items-center justify-center px-gutter-sm md:px-gutter-md py-gutter-xs md:py-gutter-sm rounded-DEFAULT bg-palace-card border border-palace-vermilion text-palace-vermilion hover:bg-palace-vermilion hover:text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">立即报名</a>
+          <div class="inline-flex items-center rounded-DEFAULT bg-palace-silk border border-palace-gold-line p-gutter-xs" role="group" aria-label="语言切换">
+            <button type="button" data-lang="zh" aria-label="中文" class="px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm">中<span class="hidden md:inline">文</span></button>
+            <button type="button" data-lang="en" class="px-gutter-sm md:px-gutter-md py-gutter-xs rounded-sm font-label text-label-sm">EN</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="side-lanterns" aria-hidden="true"><img src="assets/kv/lantern.svg" alt="" width="100" height="284"><img src="assets/kv/lantern.svg" alt="" width="100" height="284"></div>
+    <main id="top" class="relative flex-1 max-w-6xl w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h1 class="flex items-center gap-gutter-md font-headline text-headline-md md:text-headline-lg text-palace-ink"><span><span>参赛作品</span> <span id="entry-count" class="text-palace-vermilion"></span></span></h1>
+      </div>
+      <div class="track-filter" role="group" aria-label="按赛道筛选"><button type="button" data-filter="track" data-value="" class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-palace-gold-line text-palace-ink-muted hover:border-palace-vermilion font-label text-label-sm transition-colors duration-state-change ease-state-change">全部赛道</button><button type="button" data-filter="track" data-value="1" class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-palace-gold-line text-palace-ink-muted hover:border-palace-vermilion font-label text-label-sm transition-colors duration-state-change ease-state-change">中餐</button><button type="button" data-filter="track" data-value="2" class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-palace-gold-line text-palace-ink-muted hover:border-palace-vermilion font-label text-label-sm transition-colors duration-state-change ease-state-change">春节</button><button type="button" data-filter="track" data-value="3" class="px-gutter-md py-gutter-sm rounded-DEFAULT border border-palace-gold-line text-palace-ink-muted hover:border-palace-vermilion font-label text-label-sm transition-colors duration-state-change ease-state-change">回家</button></div>
+      <div id="entry-grid" class="riddle-grid grid sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch"></div>
+      <div id="entry-empty" hidden class="flex flex-col items-center gap-gutter-md py-section text-center">
+        <p class="font-body text-body-lg text-palace-ink-muted">这个组合下还没有作品。</p>
+        <button type="button" id="entry-reset" class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-palace-card border border-palace-vermilion text-palace-vermilion hover:bg-palace-vermilion hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">看全部作品</button>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="notice" aria-labelledby="notice-title" class="notice">
+    <div class="p-gutter-xs rounded-md border border-palace-gold-line bg-palace-card">
+      <div class="relative flex flex-col items-center text-center gap-gutter-md rounded-DEFAULT border border-palace-border p-gutter-xl"><svg class="w-6 h-6 text-palace-gold absolute top-2 left-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 14V2H14M6 10V6H10" stroke="currentColor" stroke-width="1.2"></path>
+              </svg><svg class="w-6 h-6 text-palace-gold absolute top-2 right-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 14V2H10M18 10V6H14" stroke="currentColor" stroke-width="1.2"></path>
+              </svg><svg class="w-6 h-6 text-palace-gold absolute bottom-2 left-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2 10V22H14M6 14V18H10" stroke="currentColor" stroke-width="1.2"></path>
+              </svg><svg class="w-6 h-6 text-palace-gold absolute bottom-2 right-2" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 10V22H10M18 14V18H14" stroke="currentColor" stroke-width="1.2"></path>
+              </svg>
+        <h2 id="notice-title" class="font-headline text-headline-md text-palace-ink"></h2>
+        <p id="notice-text" class="font-body text-body-md text-palace-ink-muted break-all"></p>
+        <button type="button" data-close class="px-gutter-lg py-gutter-sm rounded-DEFAULT bg-palace-vermilion text-light-on-primary font-label text-label-lg hover:opacity-90">知道了</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/en.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/lineart.js"></script><script src="js/scenery.js"></script>
+</body>
+</html>

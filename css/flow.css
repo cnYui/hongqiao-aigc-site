@@ -1,0 +1,23 @@
+/* 去横线：报名表步骤之间 */
+.form-step+.form-step{border-top:0}
+/* 去掉页脚后，首页最后直接贴着山羊图收尾 */
+.closing{margin-bottom:0}
+.closing-img{margin-bottom:0;vertical-align:bottom}
+/* 合作伙伴小标题底下的短红线 */
+.partner-label{padding-bottom:0}
+.partner-label:after{display:none}
+/* 作品要求：去线之后，左右两列按文字基线对齐 */
+.rule-row{align-items:baseline}
+[hidden]{display:none!important}
+
+/* ===== 侧边灯笼：代码画的扁圆红灯笼 + 盘长结（tools/build_lantern.py → assets/kv/lantern.svg），挂在页眉下的红绳上，轻轻摆动 ===== */
+@media (min-width:1360px){
+  .side-lanterns{--lw:clamp(72px,5.8vw,112px);--cx:calc((100vw - 1152px)/4)}
+  .side-lanterns img{width:var(--lw);height:auto;top:28px;left:calc(-1*var(--cx) - var(--lw)/2);transform-origin:50% 0;animation:lanternSway 7s ease-in-out infinite;filter:drop-shadow(0 6px 8px rgba(120,30,20,.12))}
+  .side-lanterns img+img{left:auto;right:calc(-1*var(--cx) - var(--lw)/2);animation-duration:8.6s;animation-delay:-3.2s}
+  .side-lanterns:before,.side-lanterns:after{content:"";position:absolute;top:0;width:3px;height:32px;background:repeating-linear-gradient(135deg,#b3332a 0 2px,#8a211b 2px 4px)}
+  .side-lanterns:before{left:calc(-1*var(--cx) - 1.5px)}
+  .side-lanterns:after{right:calc(-1*var(--cx) - 1.5px)}
+}
+@keyframes lanternSway{0%,100%{transform:rotate(-1.8deg)}50%{transform:rotate(1.8deg)}}
+@media (prefers-reduced-motion:reduce){.side-lanterns img{animation:none!important}}

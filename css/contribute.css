@@ -1,0 +1,21 @@
+/* 素材征集页（contribute.html）：叠在 site.css 之后 */
+.contrib-rules{list-style:none;margin:0 auto;padding:0;display:flex;flex-direction:column;gap:10px}
+.contrib-rules li{position:relative;padding-left:22px;line-height:1.8}
+.contrib-rules li:before{content:"";position:absolute;left:4px;top:.8em;width:7px;height:7px;border:1px solid #9E2A22;transform:rotate(45deg)}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px;cursor:pointer;border:1px dashed #D5C6AA;border-radius:4px;background:#FCFBF8;overflow:hidden;transition:border-color .2s,background-color .2s}
+.drop:hover,.drop.is-over,.drop:focus-within{border-color:#9E2A22;background:#FBF6EE}
+.drop-hint{padding:24px;text-align:center}
+.drop-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#14100d}
+.drop-img[hidden]{display:none}
+.drop:has(.drop-img:not([hidden])) .drop-hint{display:none}
+.drop-arc{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.drop:has(.drop-img:not([hidden])) .drop-arc{display:block}
+.arc-demo{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:4px;border:1px solid #D5C6AA;background:#14100d}
+.arc-demo img{display:block;width:100%;height:100%;object-fit:cover}
+.arc-demo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.arc-guide-badge{position:absolute;left:50%;top:42%;transform:translate(-50%,-100%);padding:2px 8px;border-radius:3px;background:rgba(20,16,13,.68);color:#f7f4ee;font-size:11px;letter-spacing:.08em;white-space:nowrap;pointer-events:none}
+.check{display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin-top:3px;color:#9E2A22;accent-color:#9E2A22}
+.check input:focus{--tw-ring-color:#9E2A22;box-shadow:0 0 0 2px #fff,0 0 0 4px #9E2A22}
+.trap{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.contribute-note{font-size:13px}
