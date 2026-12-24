@@ -6,6 +6,66 @@
 /* 合作伙伴小标题底下的短红线 */
 .partner-label{padding-bottom:0}
 .partner-label:after{display:none}
+/* 页头双 LOGO：虹桥国际科技周 | 去探索 */
+header .top-nav-btn,header [data-register],header [data-lang]{white-space:nowrap}
+.brand-lockup{gap:6px;overflow:visible}
+.brand-logo{display:block;width:auto;max-width:none;flex-shrink:0}
+.brand-logo-tw{height:clamp(13px,4.1vw,17px)}
+.brand-logo-qts{height:clamp(10.5px,3.3vw,13.5px)}
+.brand-sep{display:block;width:1px;height:12px;background:#C7B89E;flex-shrink:0;transition:background-color .3s}
+.brand-logo-light{display:none}
+@media (max-width:767px){
+  header .brand-lockup{padding-left:14px}
+  header .order-2{padding-right:14px;padding-left:8px;gap:6px}
+  header [data-register]{padding-inline:6px!important;border-width:8px}
+  header [role=group][aria-label]{border-width:6px}
+  header [data-lang]{padding:0 5px!important}
+}
+@media (min-width:768px) and (max-width:1023px){
+  header > div{padding-inline:16px;gap:8px}
+  header .brand-lockup{flex:0 0 auto;gap:8px}
+  header .order-2{flex:0 0 auto;gap:6px}
+  header nav{gap:4px}
+  header .top-nav-btn{padding-inline:6px!important;font-size:13px}
+  header [data-register]{padding-inline:6px!important;border-width:8px}
+  header [role=group][aria-label]{border-width:6px}
+  header [data-lang]{padding:0 5px!important}
+  .brand-logo-tw{height:20px}
+  .brand-logo-qts{height:16px}
+  .brand-sep{height:16px}
+}
+@media (min-width:1024px){
+  .brand-lockup{gap:14px}
+  .brand-logo-tw{height:30px}
+  .brand-logo-qts{height:24px}
+  .brand-sep{height:22px}
+}
+/* 组织架构与合作伙伴 LOGO 墙 */
+.partner-host-lockup{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
+.partner-host-x{font-family:"Noto Serif SC","Noto Serif Rest",serif;font-size:18px;line-height:1;color:#7A5C28;user-select:none}
+.partner-logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px 36px;width:100%}
+.partner-logos li{display:flex;align-items:center;justify-content:center;max-width:100%}
+.partner-logo{display:block;width:auto;max-width:100%;object-fit:contain}
+.partner-logo-tw{height:26px}
+.partner-logo-qts{height:21px}
+.partner-logo-waytoagi{height:30px}
+.partner-logo-datawhale{height:25px}
+.partner-logo-opendev{height:28px}
+.partner-logo-pudong{height:32px}
+.partner-logo-gdcia{height:42px}
+@media (min-width:768px){
+  .partner-host-lockup{gap:16px 28px}
+  .partner-host-x{font-size:22px}
+  .partner-logos{gap:28px 56px}
+  .partner-logos-sup{gap:28px 68px}
+  .partner-logo-tw{height:40px}
+  .partner-logo-qts{height:32px}
+  .partner-logo-waytoagi{height:38px}
+  .partner-logo-datawhale{height:32px}
+  .partner-logo-opendev{height:34px}
+  .partner-logo-pudong{height:42px}
+  .partner-logo-gdcia{height:54px}
+}
 /* 作品要求：去线之后，左右两列按文字基线对齐 */
 .rule-row{align-items:baseline}
 [hidden]{display:none!important}
