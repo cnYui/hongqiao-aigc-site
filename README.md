@@ -10,7 +10,7 @@
 | `entries.html` | 参赛作品：长片组、短片组、AI剧集组，可按赛道筛选和搜索 |
 | `awards.html` | 获奖作品 |
 | `work.html?id=01` | 作品详情 |
-| `register.html` | 报名表单 |
+| `register.html` | 报名表单，提交后进飞书「选手报名」表（需要收件服务） |
 | `contribute.html` | 素材征集：选手投一张家乡美食 / 城市风光图（需要收图服务）。网站只收图，不审核 |
 
 ## 上线前要换掉的内容
@@ -21,7 +21,7 @@
 | --- | --- |
 | 作品和获奖名单 | `js/data.js`，字段名不变即可；封面改 `cover` 的路径 |
 | 日期、奖项、作品要求、福利、各类合作单位 | 直接改 `index.html` |
-| 报名入口和表单接收地址 | `js/config.js` 的 `registerUrl`、`submitApi`。`submitApi` 留空时表单只校验，**不会发送** |
+| 报名入口和表单接收地址 | `js/config.js` 的 `registerUrl`、`submitApi`。`submitApi` 写 `"auto"`（默认）就发给收件服务；留空时表单只校验，**不会发送** |
 | 联系邮箱、两个二维码 | 邮箱在 `js/config.js`，二维码在 `index.html` 的“联系方式” |
 | 英文文案 | `js/en.js`，键就是页面上的中文原文，改了中文要同步改键 |
 

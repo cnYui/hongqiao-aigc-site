@@ -1,4 +1,4 @@
-// 收图服务：只负责接收选手投稿的图片，不做审核（网站里没有区分选手和主办方的账号）。
+// 收件服务：接收选手投稿的图片（submit）和参赛报名（register），不做审核（网站里没有区分选手和主办方的账号）。
 // 收到的图连同中英文名、邮箱、类别、地区都存在数据目录里，由 tools/feishu_inbox.py 按提交先后转进飞书多维表格，主办方在飞书里挑选。
 // 只用 Node 自带模块，不用 npm install。运行：node hongqiao-api.mjs
 // 环境变量：PORT（默认 4180）  DATA（数据目录，默认 ./data）  BASE（网站前缀，默认 /hongqiao）  STATIC（只在本机调试时用：同时托管网站文件）
@@ -36,6 +36,17 @@ let writing = Promise.resolve();
 const save = () => (writing = writing.then(() => {
   const tmp = DB + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(items, null, 1)); fs.renameSync(tmp, DB);
 }));
+
+/* ---- 报名：单独一个 regs.json，含邮箱，只有本机用户能读。文件坏了就留一份备份再从空的开始，不覆盖原文件 ---- */
+const REG_DB = path.join(DATA, "regs.json"), MAX_REG = 5000;
+let regs = [];
+if (fs.existsSync(REG_DB)) {
+  try { regs = JSON.parse(fs.readFileSync(REG_DB, "utf8")); }
+  catch (e) { const bad = REG_DB + ".bad-" + Date.now(); fs.copyFileSync(REG_DB, bad); console.error("报名数据读不出来，已备份到", bad, e.message); }
+}
+function saveRegs(next) {                                                       // 先落盘再改内存：写失败就不会假装收到了
+  const tmp = REG_DB + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(next, null, 1), { mode: 0o600 }); fs.renameSync(tmp, REG_DB); regs = next;
+}
 
 /* ---- 限流（内存里记，重启清零） ---- */
 const hits = new Map();
@@ -104,6 +115,37 @@ async function submit(req, res) {
   send(res, 200, { ok: true, id });
 }
 
+/* 参赛报名：JSON，字段和 register.html 的表单一致。组别、赛道的名称要和飞书「选手报名」表的选项保持一致 */
+const GROUPS = { long: "长片组", short: "短片组", series: "AI剧集组" }, TRACKS = { 1: "赛道一：中餐", 2: "赛道二：春节", 3: "赛道三：回家" };
+async function register(req, res) {
+  const ip = ipOf(req);
+  if (limited("r:" + ip, 20, 3600e3)) return fail(res, 429, "提交太频繁，请一小时后再试");
+  if (regs.filter((r) => !r.sent).length >= MAX_REG) return fail(res, 503, "现在报名的人太多了，请稍后再来");
+  if (!/^application\/json\b/i.test(req.headers["content-type"] || "")) return fail(res, 415, "表单格式不对");
+  let b;
+  try { b = JSON.parse((await readBody(req, 20000)).toString("utf8")); } catch (e) { return fail(res, e.code === 413 ? 413 : 400, "表单格式不对"); }
+  if (!b || typeof b !== "object") return fail(res, 400, "表单格式不对");
+  if (clean(b.website, 20)) return send(res, 200, { ok: true, id: "x" });       // 蜜罐
+  const group = Object.hasOwn(GROUPS, String(b.group)) ? GROUPS[b.group] : "", track = Object.hasOwn(TRACKS, String(b.track)) ? TRACKS[b.track] : "";
+  const link = String(b.link ?? "").trim();
+  const intro = String(b.intro ?? "").replace(/\r\n?/g, "\n").replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, " ").trim().slice(0, 300);
+  const row = { group, track, title: clean(b.title, 40), link, intro, tools: clean(b.tools, 200), author: clean(b.author, 60), email: clean(b.email, 120) };
+  if (!group) return fail(res, 400, "请选择一个组别");
+  if (!track) return fail(res, 400, "请选择一条赛道");
+  if (!row.title) return fail(res, 400, "请填写作品名称");
+  if (!/^https?:\/\/[^\s<>"]+$/i.test(link) || link.length > 500) return fail(res, 400, "链接需要以 https:// 或 http:// 开头");
+  if (!intro) return fail(res, 400, "请写一段作品简介");
+  if (!row.author) return fail(res, 400, "请填写作者或团队名称");
+  if (!MAIL.test(row.email)) return fail(res, 400, "邮箱格式不对，请检查一下");
+  if (b.agree !== "on") return fail(res, 400, "需要先勾选这一项");
+  const sum = sha(JSON.stringify(row)).toString("hex"), same = regs.find((r) => r.sum === sum);
+  if (same) return send(res, 200, { ok: true, id: same.id });                   // 网络不好重复点了提交：内容一模一样就只留一条
+  const id = crypto.randomBytes(9).toString("base64url");
+  saveRegs([...regs, { id, ...row, sum, sent: false, ts: new Date().toISOString(), ip: sha(ip).toString("hex").slice(0, 12) }]);
+  console.log(new Date().toISOString(), "报名", id);
+  send(res, 200, { ok: true, id });
+}
+
 async function admin(req, res, url) {
   const ip = ipOf(req);
   const recent = (key, ms) => (hits.get(key) || []).filter((t) => Date.now() - t < ms).length;
@@ -131,6 +173,15 @@ async function admin(req, res, url) {
     await save();
     return send(res, 200, { ok: true, deleted: gone.length });
   }
+  /* 报名：reg/list、reg/sent、reg/delete，用法和上面图片的一样 */
+  if (sub === "reg/list" && req.method === "GET")
+    return send(res, 200, { ok: true, items: regs.filter((r) => url.searchParams.get("unsent") !== "1" || !r.sent).map(({ sum, ip, ...r }) => r) });
+  if ((sub === "reg/sent" || sub === "reg/delete") && req.method === "POST") {
+    let body; try { body = JSON.parse((await readBody(req, 200000)).toString("utf8")); } catch { return fail(res, 400, "格式不对"); }
+    const ids = new Set(body.ids || []), del = sub === "reg/delete", hit = regs.filter((r) => ids.has(r.id) && (del || !r.sent));
+    saveRegs(del ? regs.filter((r) => !ids.has(r.id)) : regs.map((r) => (ids.has(r.id) ? { ...r, sent: true } : r)));
+    return send(res, 200, { ok: true, [del ? "deleted" : "marked"]: hit.length });
+  }
   fail(res, 404, "没有这个接口");
 }
 
@@ -150,6 +201,7 @@ http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     if (url.pathname === API + "/health") return send(res, 200, { ok: true });
     if (url.pathname === API + "/submit" && req.method === "POST") return await submit(req, res);
+    if (url.pathname === API + "/register" && req.method === "POST") return await register(req, res);
     if (url.pathname.startsWith(API + "/admin/")) return await admin(req, res, url);
     if (STATIC && (url.pathname === BASE || url.pathname.startsWith(BASE + "/"))) return serveStatic(req, res, url);
     fail(res, 404, "没有这个接口");

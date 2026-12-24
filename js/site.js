@@ -247,7 +247,11 @@
       if (!SITE.submitApi) { notice("填写无误", "报名接口还没有接入，这次填写的内容没有发送。"); return; }
       btn.disabled = true;
       fetch(SITE.submitApi, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); notice("报名成功", "我们会通过邮箱与你联系。"); form.reset(); count.textContent = "0"; })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, error: j.error }; }); })
+        .then(function (r) {
+          if (!r.ok) { notice("提交失败", r.error || "内容还在页面上，请稍后再试一次。"); return; }
+          notice("报名成功", "我们会通过邮箱与你联系。"); form.reset(); count.textContent = "0";
+        })
         .catch(function () { notice("提交失败", "内容还在页面上，请稍后再试一次。"); })
         .then(function () { btn.disabled = false; });
     });
