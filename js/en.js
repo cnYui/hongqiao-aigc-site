@@ -1,9 +1,9 @@
 // 英文文案：键是页面上的中文原文，值是英文。没有收录的中文会原样显示。
 window.EN = {
   // 页头页脚
-  "跳到正文": "Skip to content", "虹桥国际科技周黑客松": "Hongqiao Tech Week Hackathon", "AIGC 赛事官网": "AIGC competition", "虹桥国际科技周 × 去探索 · 首页": "Hongqiao Tech Week × Qutansuo · Home", "去探索": "Qutansuo",
+  "跳到正文": "Skip to content", "虹桥国际科技周黑客松": "Hongqiao Tech Week Hackathon", "AIGC 赛事官网": "AIGC competition", "虹桥国际科技周 × 去探索 · 首页": "Hongqiao Tech Week × ExplorNeo · Home", "去探索": "ExplorNeo",
   "首页": "Home", "参赛作品": "Entries", "获奖作品": "Winners", "立即报名": "Register", "主导航": "Main", "页面栏目导航": "Sections", "语言切换": "Language",
-  "虹桥国际科技周 × 去探索 · AIGC Hackathon": "Hongqiao Tech Week × Qutansuo · AIGC Hackathon", 
+  "虹桥国际科技周 × 去探索 · AIGC Hackathon": "Hongqiao Tech Week × ExplorNeo · AIGC Hackathon", 
   "赛道一：中餐 · 赛道二：春节 · 赛道三：回家": "Chinese cuisine · Spring Festival · Going home", "知道了": "Got it", 
   "赛事背景": "About", "赛题详情": "Tracks", "荣誉设置": "Awards", "作品要求": "Requirements", "征集时间": "Schedule", "活动福利": "Benefits", "作品回顾": "Showcase", "组织与合作": "Organisers",
   // 素材征集
@@ -60,7 +60,7 @@ window.EN = {
   "以生成式人工智能为笔，围绕“中餐、春节、回家”三大东方母题，邀请全球创作者用 AI 描绘餐桌上的烟火、节庆里的团圆、归途上的牵挂，让世界看见中国。": "Three Eastern themes, with generative AI as the brush: Chinese cuisine, Spring Festival and the journey home. We invite creators worldwide to use AI to portray the warmth of the table, the reunions of the festival and the longing on the road home, and let the world see China.",
   "致每一位用 AI 讲故事的人：": "To everyone telling stories with AI,",
   "饭桌、年节和回家的路，是每个中国人都会讲的三个故事。今天，我们想请你用生成式人工智能，再讲一遍。": "The dinner table, the New Year and the road home are three stories every Chinese family knows. We invite you to tell them again with generative AI.",
-  "虹桥是一座枢纽，也是许多人归途的起点。虹桥国际科技周联合去探索发起这场 AIGC 黑客松，把三条赛道放在同一条中轴线上：从一桌中餐出发，穿过春节的灯火，最后抵达家门。": "Hongqiao is a hub, and for many people it is where the trip home begins. Hongqiao Tech Week and Qutansuo have set three tracks on one axis: start at a Chinese table, pass through the lights of Spring Festival and arrive at your own front door.",
+  "虹桥是一座枢纽，也是许多人归途的起点。虹桥国际科技周联合去探索发起这场 AIGC 黑客松，把三条赛道放在同一条中轴线上：从一桌中餐出发，穿过春节的灯火，最后抵达家门。": "Hongqiao is a hub, and for many people it is where the trip home begins. Hongqiao Tech Week and ExplorNeo have set three tracks on one axis: start at a Chinese table, pass through the lights of Spring Festival and arrive at your own front door.",
   "技术可以很新，心意可以很旧。期待你带着作品，走进这座由线条搭起来的宫殿。": "The tools may be new while the feeling is old. Bring your work and walk into this palace of lines.",
   // 赛道
   "竞赛赛道": "Tracks", "赛道一：": "Track 1: ", "赛道二：": "Track 2: ", "赛道三：": "Track 3: ", "赛道一：中餐": "Track 1: Chinese cuisine", "赛道二：春节": "Track 2: Spring Festival", "赛道三：回家": "Track 3: Going home",
@@ -84,7 +84,7 @@ window.EN = {
   "专属展映": "Screenings", "入围作品在虹桥国际科技周现场展映，并进入线上展厅长期展示。": "Finalists are screened at Hongqiao Tech Week and kept in the online gallery.", "产业对接": "Industry access", "优秀创作者受邀参加闭门交流，与品牌方、制作机构和平台面对面。": "Outstanding creators meet brands, studios and platforms in closed sessions.", "创作支持": "Creative support", "入围团队可申请 AI 创作工具的算力与技术支持。": "Finalists can apply for computing credits and technical help.",
   "查看全部参赛作品": "See all entries", "报名": "Register", "把你的东方故事，交给线条和光。": "Give your story of the East to line and light.", "选一条赛道，一个人或一支队伍都可以出发。": "Pick a track and set out, alone or as a team.",
   // 组织
-  "组织架构与合作伙伴": "Organisers and partners", "主办方 · HOST": "HOST", "虹桥国际科技周 × 去探索": "Hongqiao Tech Week × Qutansuo", "协办方": "Co-organisers", "支持单位": "Supporting organisations",
+  "组织架构与合作伙伴": "Organisers and partners", "主办方 · HOST": "HOST", "虹桥国际科技周 × 去探索": "Hongqiao Tech Week × ExplorNeo", "协办方": "Co-organisers", "支持单位": "Supporting organisations",
   "上海浦东新区科幻协会": "Shanghai Pudong Science Fiction Association", "广东省创意产业协会": "Guangdong Creative Industry Association",
   "总体愿景": "Our hope", "让生成式人工智能听得懂中国故事，也让更多人用它讲出自己的故事。三羊开泰，愿每一部作品都能在新的一年找到它的观众。": "May generative AI learn to understand Chinese stories, and may more people use it to tell their own. Three goats bring good fortune: we hope every film finds its audience in the new year.", "联系方式": "Contact", "官方邮箱": "Email", "二维码": "QR code", "参赛交流群": "Community group", "官方公众号": "Official account", "三只山羊立在山岩上，中间一只颈系红绳": "Three mountain goats on rocky peaks, the middle one wearing a red cord",
   // 作品列表与详情

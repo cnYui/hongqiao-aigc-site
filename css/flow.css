@@ -40,6 +40,10 @@ header .top-nav-btn,header [data-register],header [data-lang]{white-space:nowrap
   .brand-logo-qts{height:24px}
   .brand-sep{height:22px}
 }
+/* 英文版的 ExplorNeo 标比「去探索」长，压低一点 */
+:root[lang=en] .brand-logo-qts{height:clamp(8.5px,2.6vw,10.5px)}
+@media (min-width:768px){:root[lang=en] .brand-logo-qts{height:13px}}
+@media (min-width:1024px){:root[lang=en] .brand-logo-qts{height:23px}}
 /* 组织架构与合作伙伴 LOGO 墙 */
 .partner-host-lockup{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 20px}
 .partner-host-x{font-family:"Noto Serif SC","Noto Serif Rest",serif;font-size:18px;line-height:1;color:#7A5C28;user-select:none}
@@ -53,6 +57,11 @@ header .top-nav-btn,header [data-register],header [data-lang]{white-space:nowrap
 .partner-logo-opendev{height:28px}
 .partner-logo-pudong{height:32px}
 .partner-logo-gdcia{height:42px}
+@media (max-width:767px){
+  :root[lang=en] .partner-host-lockup{flex-wrap:nowrap;gap:10px}
+  :root[lang=en] .partner-host-lockup .partner-logo-tw{height:22px}
+  :root[lang=en] .partner-host-lockup .partner-logo-qts{height:17px}
+}
 @media (min-width:768px){
   .partner-host-lockup{gap:16px 28px}
   .partner-host-x{font-size:22px}

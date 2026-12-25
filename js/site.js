@@ -37,6 +37,10 @@
     lang = next; store.set("hq-lang", next);
     document.documentElement.lang = next === "en" ? "en" : "zh-CN";
     translate(document.body);
+    $$("img[data-en-src]").forEach(function (el) { /* 英文版换成英文 LOGO */
+      el._srcZh = el._srcZh || el.getAttribute("src");
+      el.setAttribute("src", next === "en" ? el.getAttribute("data-en-src") : el._srcZh);
+    });
     document.title = titleZh.split(" · ").map(tr).join(" · ");
     $$("[data-lang]").forEach(function (b) {
       var on = b.getAttribute("data-lang") === next;
